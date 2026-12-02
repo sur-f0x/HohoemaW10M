@@ -1,0 +1,15 @@
+<MenuFlyout x:Class="NicoPlayerHohoema.Views.Flyouts.FollowItemFlyout" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:NicoPlayerHohoema.Views.Flyouts" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:i="using:Microsoft.Xaml.Interactivity" xmlns:core="using:Microsoft.Xaml.Interactions.Core" xmlns:mybehavior="using:NicoPlayerHohoema.Views.Behaviors" mc:Ignorable="d">
+    <MenuFlyoutItem Text="{Binding Label}" IsEnabled="False" />
+
+    <MenuFlyoutSubItem x:Name="AddSubscriptionButton" Text="購読に追加..." Icon="Add">
+        
+
+        <MenuFlyoutItem Text="購読グループを作成..." Command="{Binding CreateSubscriptionGroupCommand}" CommandParameter="{Binding Converter={StaticResource SubscriptionSourceConverter}}" />
+
+
+    </MenuFlyoutSubItem>
+
+    <MenuFlyoutSeparator />
+
+    <MenuFlyoutItem Text="フォロー解除" Command="{Binding FollowToggleButtonService.ToggleFollowCommand}" />
+</MenuFlyout>

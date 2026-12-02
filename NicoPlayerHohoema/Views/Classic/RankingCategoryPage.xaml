@@ -1,0 +1,91 @@
+<Page x:Class="NicoPlayerHohoema.Views.RankingCategoryPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:NicoPlayerHohoema.Views" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mvvm="using:Prism.Windows.Mvvm" xmlns:view="using:NicoPlayerHohoema.Views" xmlns:toolkit="using:WinRTXamlToolkit.Controls" xmlns:i="using:Microsoft.Xaml.Interactivity" xmlns:core="using:Microsoft.Xaml.Interactions.Core" xmlns:mybehavior="using:NicoPlayerHohoema.Views.Behaviors" xmlns:controls="using:NicoPlayerHohoema.Views.Controls" xmlns:toolkitext="using:WinRTXamlToolkit.Controls.Extensions" xmlns:deviceTrigger="using:AdaptiveTriggerLibrary.Triggers.HardwareInterfaceTriggers" xmlns:uwpui="using:Microsoft.Toolkit.Uwp.UI.Extensions" xmlns:iconPack="using:MahApps.Metro.IconPacks" xmlns:uwpcontrol="using:Microsoft.Toolkit.Uwp.UI.Controls" xmlns:uwpExtension="using:Microsoft.Toolkit.Uwp.UI.Extensions" xmlns:actions="using:NicoPlayerHohoema.Views.Actions" xmlns:behaviors="using:NicoPlayerHohoema.Views.Interaction.Behaviors" mc:Ignorable="d" Background="{StaticResource HohoemaListSurfaceBrush}">
+  <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <VisualStateManager.VisualStateGroups>
+      <!-- トップバー表示時のタイトル位置ずらし -->
+      <VisualStateGroup>
+        <VisualState>
+          <VisualState.StateTriggers>
+            <StateTrigger IsActive="{StaticResource IsTVModeEnabled}" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="ItemsList.Padding" Value="48 0 48 27" />
+          </VisualState.Setters>
+        </VisualState>
+        <VisualState>
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="{StaticResource DesktopWindowWidthBreakPoint}" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+          </VisualState.Setters>
+        </VisualState>
+        <VisualState>
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="0" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+          </VisualState.Setters>
+        </VisualState>
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+    <ListView x:Name="ItemsList" ItemsSource="{Binding IncrementalLoadingItems, Mode=OneWay}" IsItemClickEnabled="True" IncrementalLoadingTrigger="Edge" UseSystemFocusVisuals="True" SelectionMode="None" HorizontalContentAlignment="Stretch" ItemContainerStyle="{StaticResource VideoListViewItemStyle}" uwpExtension:ScrollViewerEx.VerticalScrollBarMargin="0 48 0 0" xmlns:myExtensions="using:NicoPlayerHohoema.Views.Extensions" classic:ClassicList.Command="{Binding HohoemaPlaylist.PlayCommand}" xmlns:classic="using:NicoPlayerHohoema.Views">
+      <ListView.ItemContainerTransitions>
+        <TransitionCollection>
+        </TransitionCollection>
+      </ListView.ItemContainerTransitions>
+      <ListView.Header>
+        <Border x:Name="ScrollHeader" Background="{StaticResource HohoemaListSurfaceBrush}">
+          <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <CommandBar x:Name="VideoListCommandBar" Background="{StaticResource HohoemaListSurfaceBrush}" IsDynamicOverflowEnabled="False">
+              <CommandBar.Content>
+                <uwpcontrol:DockPanel>
+                  <HyperlinkButton Command="{Binding PageManager.OpenPageCommand}" CommandParameter="RankingCategoryList" Foreground="{StaticResource ApplicationForegroundThemeBrush}" VerticalAlignment="Center" Opacity="0.7" Margin="16 0 0 0" uwpcontrol:DockPanel.Dock="Left">
+                    <TextBlock Text="ランキング" Style="{StaticResource SubtitleTextBlockStyle}">
+                    </TextBlock>
+                  </HyperlinkButton>
+                  <Border />
+                </uwpcontrol:DockPanel>
+              </CommandBar.Content>
+              <CommandBar.PrimaryCommands>
+                <AppBarButton x:Name="ScrollToTopButton" Label="トップへ戻る" Icon="Up">
+                </AppBarButton>
+                <AppBarButton Label="更新" Icon="Refresh" Command="{Binding RefreshCommand}" IsEnabled="{Binding CanChangeSort.Value}" x:Name="RefreshButton" VerticalAlignment="Center">
+                </AppBarButton>
+                <AppBarButton Label="{Binding SelectedRankingTarget.Value, Mode=OneWay, Converter={StaticResource ToLocalText}}" IsEnabled="{Binding CanChangeSort.Value}" x:Name="RankingTargetButton" VerticalAlignment="Center">
+                  <AppBarButton.Flyout>
+                    <Flyout FlyoutPresenterStyle="{StaticResource HohoemaListFlyoutPresenterStyle}">
+                      <ListView ItemsSource="{Binding RankingTargetItems}" SelectionMode="Single" SelectedItem="{Binding SelectedRankingTarget.Value, Mode=TwoWay}" Background="{StaticResource HohoemaListSurfaceBrush}">
+                        <ListView.ItemTemplate>
+                          <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource ToLocalText}}" />
+                          </DataTemplate>
+                        </ListView.ItemTemplate>
+                      </ListView>
+                    </Flyout>
+                  </AppBarButton.Flyout>
+                </AppBarButton>
+                <AppBarButton Label="{Binding SelectedRankingTimeSpan.Value, Mode=OneWay, Converter={StaticResource ToLocalText}}" IsEnabled="{Binding CanChangeSort.Value}" x:Name="RankingTimeSpanButton" VerticalAlignment="Center">
+                  <AppBarButton.Flyout>
+                    <Flyout FlyoutPresenterStyle="{StaticResource HohoemaListFlyoutPresenterStyle}">
+                      <ListView ItemsSource="{Binding RankingTimeSpanItems}" SelectionMode="Single" SelectedItem="{Binding SelectedRankingTimeSpan.Value, Mode=TwoWay}" Background="{StaticResource HohoemaListSurfaceBrush}">
+                        <ListView.ItemTemplate>
+                          <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource ToLocalText}}" />
+                          </DataTemplate>
+                        </ListView.ItemTemplate>
+                      </ListView>
+                    </Flyout>
+                  </AppBarButton.Flyout>
+                </AppBarButton>
+              </CommandBar.PrimaryCommands>
+            </CommandBar>
+          </Grid>
+        </Border>
+      </ListView.Header>
+      <ListView.ItemTemplate>
+        <DataTemplate>
+          <controls:RankingCategoryListItem />
+        </DataTemplate>
+      </ListView.ItemTemplate>
+    </ListView>
+  </Grid>
+</Page>

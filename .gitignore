@@ -1,0 +1,33 @@
+# Visual Studio / build output
+.vs/
+**/[Bb]in/
+**/[Oo]bj/
+**/AppPackages/
+**/BundleArtifacts/
+TestResults/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.log
+*.tmp
+*.cache
+*.pdb
+*.appx
+*.appxbundle
+*.appxsym
+*.nupkg
+# Local signing and account data
+*.pfx
+*.p12
+*.key
+**/Signing/
+**/Signing.local.props
+**/Package.StoreAssociation.xml
+*.session.json
+cookies*.txt
+# Local tools and experiments
+.diagnostics-*/
+.publish/
+reference/
+packages/

@@ -1,0 +1,124 @@
+<Page x:Class="NicoPlayerHohoema.Views.RecommendPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:NicoPlayerHohoema.Views" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:i="using:Microsoft.Xaml.Interactivity" xmlns:core="using:Microsoft.Xaml.Interactions.Core" xmlns:toolkit="using:WinRTXamlToolkit.Controls" xmlns:mvvm="using:Prism.Windows.Mvvm" xmlns:mybehavior="using:NicoPlayerHohoema.Views.Behaviors" xmlns:ext="using:WinRTXamlToolkit.Controls.Extensions" xmlns:controls="using:NicoPlayerHohoema.Views.Controls" xmlns:iconPack="using:MahApps.Metro.IconPacks" xmlns:uwpextensions="using:Microsoft.Toolkit.Uwp.UI.Extensions" xmlns:uwpcontrol="using:Microsoft.Toolkit.Uwp.UI.Controls" xmlns:actions="using:NicoPlayerHohoema.Views.Actions" mc:Ignorable="d" Background="{StaticResource HohoemaListSurfaceBrush}">
+
+    <Grid>
+
+        <VisualStateManager.VisualStateGroups>
+
+            
+            <VisualStateGroup>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <StateTrigger IsActive="{StaticResource IsTVModeEnabled}" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ItemsList.Padding" Value="48 0 48 27" />
+                        
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="{StaticResource DesktopWindowWidthBreakPoint}" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+
+
+
+
+
+        </VisualStateManager.VisualStateGroups>
+
+
+        <ListView x:Name="ItemsList" ItemsSource="{Binding IncrementalLoadingItems, Mode=OneWay}" IsItemClickEnabled="True" IncrementalLoadingTrigger="Edge" UseSystemFocusVisuals="True" SelectionMode="None" HorizontalContentAlignment="Stretch" ItemContainerStyle="{StaticResource VideoListViewItemStyle}" uwpextensions:ScrollViewerEx.VerticalScrollBarMargin="0 48 0 0" classic:ClassicList.Command="{Binding HohoemaPlaylist.PlayCommand}" xmlns:classic="using:NicoPlayerHohoema.Views">
+            
+            <ListView.Header>
+                <Border x:Name="ScrollHeader" Background="{StaticResource HohoemaListSurfaceBrush}">
+
+
+                    <StackPanel Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+                        <CommandBar x:Name="TopCommandBar" toolkit:DockPanel.Dock="Right" VerticalContentAlignment="Bottom" IsDynamicOverflowEnabled="False" Background="{StaticResource HohoemaListSurfaceBrush}">
+
+                            <CommandBar.SecondaryCommands>
+
+                            </CommandBar.SecondaryCommands>
+
+                            <CommandBar.PrimaryCommands>
+
+                                
+                                
+                                <AppBarButton x:Name="ScrollToTopButton" Label="トップへ戻る" Icon="Up">
+                                    
+                                </AppBarButton>
+
+                                
+                                <AppBarButton x:Name="UpdateButton" Command="{Binding RefreshCommand}" Background="Transparent" Icon="Refresh" Label="更新" />
+
+                                <AppBarButton Label="関連タグ" Icon="Tag">
+                                    <AppBarButton.Flyout>
+                                        <Flyout FlyoutPresenterStyle="{StaticResource HohoemaListFlyoutPresenterStyle}">
+                                            <ListView ItemsSource="{Binding RecommendSourceTags}" IsItemClickEnabled="True" SelectionMode="None" DisplayMemberPath="Tag" classic:ClassicList.Command="{Binding PageManager.OpenPageCommand}" Background="{StaticResource HohoemaListSurfaceBrush}">
+
+                                            </ListView>
+                                        </Flyout>
+                                    </AppBarButton.Flyout>
+                                </AppBarButton>
+
+                                
+
+                            </CommandBar.PrimaryCommands>
+
+                            <CommandBar.Content>
+                                <Border Background="Transparent" IsHitTestVisible="True" Margin="16 0 0 0" VerticalAlignment="Bottom" Height="48">
+                                    
+
+                                </Border>
+                            </CommandBar.Content>
+
+                        </CommandBar>
+
+                    </StackPanel>
+
+
+                </Border>
+            </ListView.Header>
+
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        
+                        <Grid toolkit:DockPanel.Dock="Right" HorizontalAlignment="Right">
+                            <StackPanel>
+
+                                <TextBlock Opacity="0.7" Margin="0 0 0 4" FontSize="12">
+                                    <Run Text="{Binding RecommendSourceTag}" /> 
+                                </TextBlock>
+                            </StackPanel>
+
+                        </Grid>
+
+                        
+
+                        <local:VideoInfoControl />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+
+        
+    </Grid>
+
+</Page>
